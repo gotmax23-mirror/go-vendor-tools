@@ -162,6 +162,18 @@ def test_go_vendor_license_check_args():
     ) == "go_vendor_license report all --verify 'GPL-2.0-only BSD-3-Clause'\n"
 
 
+def test_go_vendor_license_check_lenienty_arg():
+    assert (
+        (
+            evaluator(
+                "%go_vendor_license_check -l GPL-2.0-only BSD-3-Clause",
+                {"LICENSE": "MIT"},
+            ).stdout
+        )
+        == "go_vendor_license report all --verify-leniently --verify 'GPL-2.0-only BSD-3-Clause'\n"  # noqa: E501
+    )
+
+
 def test_go_vendor_license_buildrequires():
     assert (
         evaluator("%go_vendor_license_buildrequires").stdout

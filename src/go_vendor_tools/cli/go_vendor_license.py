@@ -252,6 +252,13 @@ def get_parser() -> argparse.ArgumentParser:
         "--verify-spec", help="Verify specfile license tag", action="store_true"
     )
     verify_opts.add_argument(
+        "--verify-leniently",
+        help="""Disable strict verification if the expression.
+         Detectors don't always generate strictly conforming expressions, for example
+         exceptions must be right of a WITH, which is not consistently respected.""",
+        action="store_true",
+    )
+    verify_opts.add_argument(
         "--update-spec", help="Update specfile license tag", action="store_true"
     )
     report_parser.add_argument(
@@ -677,6 +684,7 @@ def report_command(args: argparse.Namespace) -> None:
     verify_spec: bool = args.verify_spec
     update_spec: bool = args.update_spec
     global_config: BaseConfig = args.global_config
+    strict_parsing: bool = not args.verify_leniently
     del args
     go_mod_dir = global_config["general"]["go_mod_dir"]
 
@@ -739,7 +747,9 @@ def report_command(args: argparse.Namespace) -> None:
             spec
             and update_spec
             and not compare_licenses(
-                spec.license, exp := license_data.license_expression
+                spec.license,
+                exp := license_data.license_expression,
+                strict=strict_parsing,
             )
         ):
             if failed:
@@ -751,7 +761,7 @@ def report_command(args: argparse.Namespace) -> None:
         if write_config:
             tomlkit_dump(loaded, cast(Path, config_path))
     if verify and not compare_licenses(
-        license_data.license_expression, verify, strict=False
+        license_data.license_expression, verify, strict=strict_parsing
     ):
         raise VendorToolsError("Failed to verify license. Expected ^")
     sys.exit(failed)
