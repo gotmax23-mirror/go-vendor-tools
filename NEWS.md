@@ -5,6 +5,12 @@ SPDX-License-Identifier: MIT
 
 # NEWS
 
+## 0.13.1 - 2026-11-30 <a id='0.13.1'></a>
+
+- Update issue tracker link to new repository
+- chore(spelling): Correct some typos (thanks Daniel Demus!)
+- internal: remove pytest-mock test dependency for ELN compatibility
+
 ## 0.13.0 - 2026-08-05 <a id='0.13.0'></a>
 
 This release includes changes needed for ELN and RHEL 11 along with

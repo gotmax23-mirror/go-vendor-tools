@@ -18,7 +18,7 @@
 %define tag v%{version_no_tilde %{quote:%nil}}
 
 Name:           go-vendor-tools
-Version:        0.13.0
+Version:        0.13.1
 %forgemeta
 Release:        1%{?dist}
 Summary:        Tools for handling Go library vendoring in Fedora
@@ -165,6 +165,9 @@ export MACRO_DIR=%{buildroot}%{_rpmmacrodir}
 
 
 %changelog
+* Mon Nov 30 2026 Maxwell G <maxwell@gtmx.me> - 0.13.1-1
+- Release 0.13.1.
+
 * Wed Aug 05 2026 Maxwell G <maxwell@gtmx.me> - 0.13.0-1
 - Release 0.13.0.
 
